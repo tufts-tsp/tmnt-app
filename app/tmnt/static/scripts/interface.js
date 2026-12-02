@@ -1217,7 +1217,7 @@ function clicked(e) {
         <div class="options-wrapper">
           <ul class="options" id="options">
             <li value="${selected_node.id}">
-              <a href="#">Options &#9662;</a>
+              <a href="#" role="button">Options &#9662;</a>
               <ul></ul>
             </li>
           </ul>
@@ -1316,19 +1316,22 @@ function clicked(e) {
     var threats = document.getElementsByClassName("asset_threat");
     var index = 0;
     for (let threat of selected_node.threats[0]) {
-        threats[index].onclick = function () {
+        threats[index].onclick = function (event) {
+            event.preventDefault();
             displayThreat(selected_node, 0, threat);
         }
         index++;
     }
     for (let threat of selected_node.threats[1]) {
-        threats[index].onclick = function () {
+        threats[index].onclick = function (event) {
+            event.preventDefault();
             displayThreat(selected_node, 1, threat);
         }
         index++;
     }
     for (let threat of selected_node.threats[2]) {
-        threats[index].onclick = function () {
+        threats[index].onclick = function (event) {
+            event.preventDefault();
             displayThreat(selected_node, 2, threat);
         }
         index++;
@@ -1337,19 +1340,22 @@ function clicked(e) {
     var controls = document.getElementsByClassName("asset_control");
     index = 0;
     for (let control of selected_node.controls[0]) {
-        controls[index].addEventListener("click", function () {
+        controls[index].addEventListener("click", function (event) {
+            event.preventDefault();
             displayControl(selected_node, 0, control);
         });
         index++;
     }
     for (let control of selected_node.controls[1]) {
-        controls[index].onclick = function () {
+        controls[index].onclick = function (event) {
+            event.preventDefault();
             displayControl(selected_node, 1, control);
         }
         index++;
     }
     for (let control of selected_node.controls[2]) {
-        controls[index].onclick = function () {
+        controls[index].onclick = function (event) {
+            event.preventDefault();
             displayControl(selected_node, 2, control);
         }
         index++;
@@ -1603,10 +1609,10 @@ function displayThreat(node, status, threat) {
         window.triggerTourNext();
     }
     const bottom_bar = document.getElementById("bottom_bar");
-    bottom_bar.innerHTML = "<h2>" + threat.threat_title + " (" + threat.threat_num + ")</h2>" + node.asset_name + " | " + threat.threat_status + " Threat<br>";
+    bottom_bar.innerHTML = "<h2>" + escapeHtml(threat.threat_title) + " (" + escapeHtml(threat.threat_num) + ")</h2>" + escapeHtml(node.asset_name) + " | " + escapeHtml(threat.threat_status) + " Threat<br>";
     
     if (threat.threat_description !== "") {
-        bottom_bar.innerHTML += "<br><h3>Description</h3>&emsp;&emsp;" + threat.threat_description + "<br>";
+        bottom_bar.innerHTML += "<br><h3>Description</h3>&emsp;&emsp;" + escapeHtml(threat.threat_description) + "<br>";
     }
 
     switch (status) {
@@ -2031,7 +2037,16 @@ function createMenuItem(text, onClick, id = null, extraChild = null) {
     const a = document.createElement("a");
     a.href = "#";
     a.textContent = text;
-    if (onClick) a.onclick = onClick;
+    if (onClick) {
+        a.onclick = function(event) {
+            event.preventDefault();
+            onClick();
+        };
+    } else {
+        a.onclick = function(event) {
+            event.preventDefault();
+        };
+    }
   
     li.appendChild(a);
   
@@ -2076,6 +2091,9 @@ function createAssetOptions() {
     const deleteAnchor = document.createElement('a');
     deleteAnchor.href = "#";
     deleteAnchor.innerHTML = "Delete...";
+    deleteAnchor.onclick = function(event) {
+        event.preventDefault();
+    };
     deleteMainLi.appendChild(deleteAnchor);
 
     const deleteSubUl = document.createElement('ul');
