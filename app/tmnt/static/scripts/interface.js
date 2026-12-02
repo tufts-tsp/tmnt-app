@@ -284,7 +284,7 @@ function showModal(title, message, options = {}) {
     const modalBody = document.getElementById('messageModalBody');
     const modalFooter = document.getElementById('messageModalFooter');
     modalLabel.innerText = title || 'Notice';
-    modalBody.innerHTML = message || '';
+    modalBody.textContent = message || '';
     modalFooter.innerHTML = ''; 
   
     let inputEl = null;
@@ -336,7 +336,7 @@ function showModal(title, message, options = {}) {
       modalEl.addEventListener('shown.bs.modal', () => {
           const step = window.onboardingTour ? window.onboardingTour.currentStep() : -1;
           
-          if (step === 11 || step === 19 || step === 25 || step === 28 || step === 38) {
+          if (step === 11 || step === 19) {
               window.onboardingTour.nextStep();
               
               // Wait for the highlight to realign to the modal
@@ -4066,11 +4066,12 @@ function deleteThreat(threat_name, currentNode) {
         },
         data_type: "html",
         success: function(result){
-            if (result !== 200) {
-                showAlert("Error deleting threat. Received: " + result);
-            } else if (currentNode) {
+            if (currentNode) {
                 svg.dispatch('click'); 
                 svg.selectAll(".node_group").filter(d => d === currentNode).dispatch('click');
+                if (window.onboardingTour?.currentStep() === 25) {
+                    window.triggerTourNext();
+                }
             }
         },
     });
@@ -4256,11 +4257,12 @@ function deleteControl(control, currentNode) {
         },
         dataType: "html",
         success: function(result) {
-            if (result != 200) {
-                showAlert("Error deleting control. Received: " + result);
-            } else if (currentNode) {
+            if (currentNode) {
                 svg.dispatch('click');
                 svg.selectAll(".node_group").filter(d => d === currentNode).dispatch('click');
+                if (window.onboardingTour?.currentStep() === 28) {
+                    window.triggerTourNext();
+                }
             }
         },
         error: function() {
@@ -4331,10 +4333,9 @@ function deleteAssumption(assumption_id) {
         },
         dataType: "html",
         success: function(result) {
-            if (result != 200) {
-                showAlert("Error deleting assumption. Received: " + result);
-            } else {
-                displayAllAssumptions();
+            displayAllAssumptions();
+            if (window.onboardingTour?.currentStep() === 38) {
+                window.triggerTourNext();
             }
         },
         error: function() {
