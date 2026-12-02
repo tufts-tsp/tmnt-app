@@ -14,6 +14,15 @@ let dfd_svg_fraction = 0.72;
 
 let multiselect = false;  // toggles whether multiple nodes can be selected
 
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
 // define an onclick listener for a d3 node that allows the user to select multiple nodes at a time
 function showSelectAssets(id, doneButtonId) {
     if (window.onboardingTour) {
@@ -1157,10 +1166,9 @@ function clicked(e) {
     let selected_node = d3.select(this).data()[0]
     let already_selected = selected_node.selected;
     const step = window.onboardingTour ? window.onboardingTour.currentStep() : -1;
-    const activeStepText = document.querySelector(".introjs-tooltiptext")?.textContent.trim();
-    const selectingControlAsset = activeStepText === "Select the asset on the diagram";
+    const selectingRequiredAsset = [8, 16, 21, 27, 33].includes(step);
 
-    if ((step === 8 || selectingControlAsset) && (!nodes[0] || selected_node.id !== nodes[0].id)) {
+    if (selectingRequiredAsset && (!nodes[0] || selected_node.id !== nodes[0].id)) {
         alert("Please select the correct asset on the diagram first!");
         return;
     }
@@ -1184,10 +1192,10 @@ function clicked(e) {
         
     // Reselect the clicked on node
     // if a selected node is clicked again, it will be unselected
-    selected_node.selected = selectingControlAsset ? true : !already_selected;
+    selected_node.selected = selectingRequiredAsset ? true : !already_selected;
 
     // Unselect if already clicked
-    if (already_selected && !selectingControlAsset) {
+    if (already_selected && !selectingRequiredAsset) {
         // reset the stroke and width of the node to show it is unselected
         d3.select(this).selectAll(".asset")
             .style("stroke", "black")
@@ -1196,9 +1204,7 @@ function clicked(e) {
         return;
     }
 
-    if ([8, 16, 21, 33].includes(step)) {
-        window.triggerTourNext();
-    } else if (selectingControlAsset) {
+    if ([8, 16, 21, 27, 33].includes(step)) {
         window.triggerTourNext();
     }
 
