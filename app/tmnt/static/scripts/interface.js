@@ -102,7 +102,17 @@ function displaySelectedAssets(panelName) {
 
     multiselect = false;
 }
-    
+
+function screenReset() {
+    // Unselect all nodes
+    for (let node of nodes) {
+        node.selected = false;
+    }
+    d3.selectAll(".asset").style("stroke", "black").style("stroke-width", "1");
+    d3.selectAll(".link").style("stroke", "black").style("stroke-width", "2px", "important").attr("marker-end", "url(#arrow)");
+    d3.selectAll(".dataflow_name").style("stroke", null).style("stroke-width", null);
+    resetBottomBar();
+}
 
 // Create an SVG on page load
 window.onload = function() {
@@ -179,14 +189,7 @@ window.onload = function() {
     // unselects node(s) and link(s) if you click on canvas
     svg.on("click", e => {
         if (e.target.id === "dfd_svg") {
-            // Unselect all nodes
-            for (let node of nodes) {
-                node.selected = false;
-            }
-            d3.selectAll(".asset").style("stroke", "black").style("stroke-width", "1");
-            d3.selectAll(".link").style("stroke", "black").style("stroke-width", "2px", "important").attr("marker-end", "url(#arrow)");
-            d3.selectAll(".dataflow_name").style("stroke", null).style("stroke-width", null);
-            resetBottomBar();
+            screenReset();
         }
     });
 
