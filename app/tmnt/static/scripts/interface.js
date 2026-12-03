@@ -55,9 +55,9 @@ function displaySelectedAssets(panelName) {
         // Attach event listeners to each asset card
         div.querySelectorAll('.asset_card').forEach(card => {
             card.addEventListener('click', function() {
-                var assetName = this.getAttribute('data-asset');
+                const assetName = this.getAttribute('data-asset');
                 console.debug(assetName);
-                var n = nodes.find(nd => nd.asset_name === assetName);
+                const n = nodes.find(nd => nd.asset_name === assetName);
                 console.debug(n);
                 if (n) {
                     n.selected = false;
@@ -319,7 +319,7 @@ function showModal(title, message, options = {}) {
         const step = window.onboardingTour ? window.onboardingTour.currentStep() : -1;
         if (step === 12 || step === 20 || step === 26 || step === 29 || step === 39) {
             if (step === 12) {
-                svg.dispatch('click');
+                screenReset();
             }
             window.triggerTourNext();
         }
@@ -1433,7 +1433,7 @@ function editAssociated(asset) {
                 return;
             }
             var assets = boundaries[bound];
-            if (assets.length == 1) {
+            if (assets.length === 1) {
                 if (!confirm("This will delete " + bound + " because " + asset.asset_name + " is the last asset in the trust boundary. Continue?")) {
                     return;
                 }
@@ -1467,13 +1467,13 @@ function editAssociated(asset) {
             }
             asset.boundaries.splice(i, 1);
             
-            if (asset.boundaries.length == 0) { 
+            if (asset.boundaries.length === 0) {
                 svg.selectAll(".node_group").filter(d => d === asset).dispatch('click').dispatch('click');
             }
             else {
                 editAssociated(asset);
             }
-            svg.selectAll(".link_group").filter(d => (d.source == removed && !assets.includes(d.target)) || (d.target == removed && !assets.includes(d.source))).selectAll(".boundary").filter(function() { return d3.select(this).attr("boundaryName") == bound; }).remove();
+            svg.selectAll(".link_group").filter(d => (d.source === removed && !assets.includes(d.target)) || (d.target === removed && !assets.includes(d.source))).selectAll(".boundary").filter(function() { return d3.select(this).attr("boundaryName") === bound; }).remove();
             var flow = d3.selectAll(".link_group").filter(d => (assets.includes(d.source) && !assets.includes(d.target)) || (assets.includes(d.target) && !assets.includes(d.source)));
 
             // If there are inter-trust boundaries, retrieve jitter value, else 
@@ -1636,7 +1636,7 @@ function displayThreat(node, status, threat) {
                     }
                     node.threats[0].splice(node.threats[0].indexOf(threat), 1);
                     updateThreatBadges(node);
-                    svg.dispatch('click');
+                    screenReset();
                     svg.selectAll(".node_group").filter(d => d === node).dispatch('click');
                 }
             }, 0);
@@ -1713,7 +1713,7 @@ function displayThreat(node, status, threat) {
 
     setTimeout(function() {
         document.getElementById("threat_view_asset").onclick = function () {
-            svg.dispatch('click');
+            screenReset();
             svg.selectAll(".node_group").filter(d => d === node).dispatch('click');
         };
 
@@ -1722,7 +1722,7 @@ function displayThreat(node, status, threat) {
             if (confirmed) {
                 deleteThreat(threat.threat_title, node);
                 // Return user to the asset view after deletion
-                svg.dispatch('click');
+                screenReset();
                 svg.selectAll(".node_group").filter(d => d === node).dispatch('click');
             }
         };
@@ -1753,7 +1753,7 @@ function displayControl(node, status, control) {
                         return;
                     }
                     node.controls[0].splice(node.controls[0].indexOf(control), 1);
-                    svg.dispatch('click');
+                    screenReset();
                     svg.selectAll(".node_group").filter(d => d === node).dispatch('click');
                 }
             }, 0);
@@ -1829,7 +1829,7 @@ function displayControl(node, status, control) {
 
     setTimeout(function() {
         document.getElementById("control_view_asset").onclick = function () {
-            svg.dispatch('click');
+            screenReset();
             svg.selectAll(".node_group").filter(d => d === node).dispatch('click');
         };
 
@@ -4088,7 +4088,7 @@ function deleteThreat(threat_name, currentNode) {
         data_type: "html",
         success: function(result){
             if (currentNode) {
-                svg.dispatch('click'); 
+                screenReset()
                 svg.selectAll(".node_group").filter(d => d === currentNode).dispatch('click');
                 if (window.onboardingTour?.currentStep() === 25) {
                     window.triggerTourNext();
@@ -4279,7 +4279,7 @@ function deleteControl(control, currentNode) {
         dataType: "html",
         success: function(result) {
             if (currentNode) {
-                svg.dispatch('click');
+                screenReset();
                 svg.selectAll(".node_group").filter(d => d === currentNode).dispatch('click');
                 if (window.onboardingTour?.currentStep() === 28) {
                     window.triggerTourNext();
