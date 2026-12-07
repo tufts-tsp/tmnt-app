@@ -700,7 +700,7 @@ def load_dfd(request, project_name):
         boundary.append({'name': tb['name'], 'entities': [obj.name for obj in TrustBoundary.objects.get(name=tb['name']).entities.all()]})
     threats = []
     for t in list(Threat.objects.filter(project=project).values('name', 'cve_id', 'stride_class', 'severity', 'description')):
-        mitigated = Control.objects.filter(threats__id=Threat.objects.get(name=t['name']).id).exists()
+        mitigated = Control.objects.filter(threats__id=Threat.objects.get(name=t['name'], project=project).id).exists()
         print(f'Threat {t["name"]} mitigated: {mitigated}')
         threats.append({'name': t['name'], 'cve_id': t['cve_id'], 'stride_class': t['stride_class'],
                         'severity': t['severity'], 'description': t['description'], 'assets':
