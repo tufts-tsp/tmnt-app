@@ -339,7 +339,7 @@ function showModal(title, message, options = {}) {
       modalEl.addEventListener('shown.bs.modal', () => {
           const step = window.onboardingTour ? window.onboardingTour.currentStep() : -1;
           
-          if (options.type === 'confirm' && step === 25) {
+          if (options.type === 'confirm' && (step === 25 || step === 28)) {
               window.triggerTourNext();
           }
 
@@ -4282,9 +4282,6 @@ function deleteControl(control, currentNode) {
             if (currentNode) {
                 screenReset();
                 svg.selectAll(".node_group").filter(d => d === currentNode).dispatch('click');
-                if (window.onboardingTour?.currentStep() === 28) {
-                    window.triggerTourNext();
-                }
             }
         },
         error: function() {
