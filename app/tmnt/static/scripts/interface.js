@@ -339,6 +339,10 @@ function showModal(title, message, options = {}) {
       modalEl.addEventListener('shown.bs.modal', () => {
           const step = window.onboardingTour ? window.onboardingTour.currentStep() : -1;
           
+          if (options.type === 'confirm' && step === 25) {
+              window.triggerTourNext();
+          }
+
           if (step === 11 || step === 19) {
               window.onboardingTour.nextStep();
               
@@ -1721,9 +1725,6 @@ function displayThreat(node, status, threat) {
             const confirmed = await showConfirm("Are you sure you want to permanently delete the threat: '" + threat.threat_title + "'?");
             if (confirmed) {
                 deleteThreat(threat.threat_title, node);
-                // Return user to the asset view after deletion
-                screenReset();
-                svg.selectAll(".node_group").filter(d => d === node).dispatch('click');
             }
         };
     }, 0);
@@ -4085,16 +4086,16 @@ function deleteThreat(threat_name, currentNode) {
             name: threat_name,
             project_name: projectName,
         },
-        data_type: "html",
+        dataType: "html",
         success: function(result){
             if (currentNode) {
-                screenReset()
+                screenReset();
                 svg.selectAll(".node_group").filter(d => d === currentNode).dispatch('click');
-                if (window.onboardingTour?.currentStep() === 25) {
-                    window.triggerTourNext();
-                }
             }
         },
+        error: function() {
+            showAlert("Error: Could not reach the server to delete the threat.");
+        }
     });
 }
 
