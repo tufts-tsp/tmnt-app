@@ -339,7 +339,7 @@ function showModal(title, message, options = {}) {
       modalEl.addEventListener('shown.bs.modal', () => {
           const step = window.onboardingTour ? window.onboardingTour.currentStep() : -1;
           
-          if (options.type === 'confirm' && (step === 25 || step === 28)) {
+          if (options.type === 'confirm' && (step === 26 || step === 29)) {
               window.triggerTourNext();
           }
 
