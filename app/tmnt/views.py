@@ -704,7 +704,7 @@ def load_dfd(request, project_name):
         print(f'Threat {t["name"]} mitigated: {mitigated}')
         threats.append({'name': t['name'], 'cve_id': t['cve_id'], 'stride_class': t['stride_class'],
                         'severity': t['severity'], 'description': t['description'], 'assets':
-                            [obj.name for obj in Threat.objects.get(name=t['name']).assets.all()], 'mitigated': mitigated})
+                            [obj.name for obj in Threat.objects.get(name=t['name'], project=project).assets.all()], 'mitigated': mitigated})
     controls = []
     for c in list(Control.objects.filter(project=project).values('name', 'description')):
         control_assets = [obj.name for obj in Control.objects.get(name=c['name'], project=project).assets.all()]
